@@ -11,7 +11,6 @@ ASP.NET Core 8 Web API、Vue 3 + TypeScript + Vuetify + Axios、SQL Server（ADO
 - [改用 .NET 8 的內容](docs/guide/17-upgrade-net8.md)
 - 分支與開發流程：[CONTRIBUTING.md](CONTRIBUTING.md)
 
-.NET 8 已於 2026-11-10 結束支援，上線前請先確認是否需要升級計畫。
 
 ## 專案結構
 
