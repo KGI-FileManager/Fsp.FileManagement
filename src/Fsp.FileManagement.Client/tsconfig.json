@@ -1,0 +1,23 @@
+// ============================================================================
+// 檔案：tsconfig.json
+// 用途：設定 TypeScript 的檢查規則。執行 npm run type-check 時會使用。
+// 說明：包含語法版本、嚴格檢查與 @ 路徑縮寫
+// 使用：npm run type-check 與編輯器
+// 注意：@ 的位置須與 vite.config.ts 相同
+// ============================================================================
+{
+  "compilerOptions": {
+    "target": "ES2022", // 可以使用 2022 年版的 JavaScript 語法
+    "module": "ESNext", // 使用 import / export 的模組寫法
+    "moduleResolution": "bundler", // 依照 Vite 的方式尋找 import 的檔案
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], // 讓 TypeScript 認得瀏覽器提供的功能
+    "types": ["vite/client", "node"], // 讓 TypeScript 認得 import.meta.env 與 Node.js
+    "strict": true, // 開啟嚴格檢查，提早發現空值等問題
+    "noEmit": true, // 只檢查，不產生檔案；產生檔案由 Vite 負責
+    "skipLibCheck": true, // 不檢查套件本身的型別，加快速度
+    "isolatedModules": true, // 確保每個檔案都能被 Vite 單獨轉換
+    "resolveJsonModule": true, // 允許 import JSON 檔
+    "paths": { "@/*": ["./src/*"] } // 讓 @/ 代表 src/，避免寫一長串 ../../
+  },
+  "include": ["src", "mock", "tests", "vite.config.ts", "playwright.config.ts"] // 要檢查的檔案範圍
+}

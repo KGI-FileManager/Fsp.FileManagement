@@ -1,0 +1,23 @@
+// ============================================================================
+// 檔案：launchSettings.json
+// 用途：在自己電腦啟動後端時的設定
+// 說明：Visual Studio 與 dotnet run 都會讀取，部署時不會使用
+// 注意：修改連接埠時，前端 vite.config.ts 的轉送位置也要一起修改
+// ============================================================================
+{
+  "profiles": {
+    // 啟動設定的名稱，會顯示在 Visual Studio 的啟動選單
+    "http": {
+      // 直接執行專案
+      "commandName": "Project",
+      // 啟動後自動開啟瀏覽器
+      "launchBrowser": true,
+      // 開啟 Swagger 測試頁
+      "launchUrl": "swagger",
+      // 後端網址
+      "applicationUrl": "http://localhost:5090",
+      // 使用開發環境，才會有測試帳號與 Swagger
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

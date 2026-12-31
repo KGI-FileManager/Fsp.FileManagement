@@ -1,0 +1,26 @@
+<!--
+  檔案：Fsp.FileManagement.Tests.csproj
+  用途：測試專案的設定：測試套件與被測試的專案
+  說明：執行 dotnet test 時會先建置後端，再執行所有測試
+  注意：只有測試會用到的套件放在這裡，不要加到後端專案
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- 使用 ASP.NET Core 的類別，例如 IFormFile -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- 讓 dotnet test 可以執行 -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.*" />
+    <!-- 建立測試替身 -->
+    <PackageReference Include="Moq" Version="4.*" />
+    <!-- 測試框架 -->
+    <PackageReference Include="xunit" Version="2.*" />
+    <!-- 讓 Visual Studio 的測試總管可以找到測試 -->
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.*" />
+    <!-- 每個測試檔自動引用 Xunit -->
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 要測試的後端專案 -->
+    <ProjectReference Include="..\..\src\Fsp.FileManagement.Api\Fsp.FileManagement.Api.csproj" />
+  </ItemGroup>
+</Project>

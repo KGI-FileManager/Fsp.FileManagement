@@ -1,0 +1,16 @@
+<!--
+  檔案：Directory.Build.props
+  用途：所有 .NET 專案共用的設定，放在根目錄就會自動套用
+  說明：後端與測試專案都使用這裡的設定，不必在各自的 csproj 重複撰寫
+  注意：要更換 .NET 版本時，修改這裡、global.json、Dockerfile 與 CI；net8.0 改成 net10.0 時套件也要一起確認
+-->
+<Project>
+  <PropertyGroup>
+    <!-- 使用 .NET 8 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- 啟用空值檢查，編譯時提醒可能為 null 的地方 -->
+    <Nullable>enable</Nullable>
+    <!-- 自動引用常用的命名空間，例如 System、System.Linq -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

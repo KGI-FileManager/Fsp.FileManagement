@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "前端＋後端",
+    "Projects": [
+      {
+        "Path": "src\\Fsp.FileManagement.Api\\Fsp.FileManagement.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "src\\Fsp.FileManagement.Client\\Fsp.FileManagement.Client.esproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+# ============================================================================
+# 檔案：ci.yml
+# 用途：GitHub 自動檢查：每次提出 Pull Request 時編譯並測試
+# 說明：後端與前端各自執行，其中一個失敗時 Pull Request 會顯示紅色
+# 注意：不使用 GitHub 時可以忽略；更換 .NET 版本時要修改 dotnet-version
+# ============================================================================
+
+# 顯示在 GitHub 的名稱
+name: CI
+
+# 什麼時候執行
+on:
+  # 對 main 提出 Pull Request 時
+  pull_request:
+    branches: [main]
+  # 合併到 main 之後
+  push:
+    branches: [main]
+
+# 只給讀取程式碼的權限
+permissions:
+  contents: read
+
+jobs:
+  # 後端檢查
+  backend:
+    # 使用 Linux 環境
+    runs-on: ubuntu-latest
+    steps:
+      # 取得程式碼
+      - uses: actions/checkout@v4
+      # 安裝 .NET 8 SDK
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      # 編譯後端與測試
+      - run: dotnet build tests/Fsp.FileManagement.Tests -c Release
+      # 執行測試；前一步已編譯，因此不重複編譯
+      - run: dotnet test tests/Fsp.FileManagement.Tests -c Release --no-build
+
+  # 前端檢查
+  frontend:
+    # 使用 Linux 環境
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # 以下指令都在前端資料夾執行
+        working-directory: src/Fsp.FileManagement.Client
+    steps:
+      # 取得程式碼
+      - uses: actions/checkout@v4
+      # 安裝 Node.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # 安裝套件
+      - run: npm install
+      # 檢查型別
+      - run: npm run type-check
+      # 建置前端
+      - run: npm run build
+      # 安裝測試用的瀏覽器
+      - run: npx playwright install --with-deps chromium
+      # 執行畫面測試
+      - run: npm run test:e2e

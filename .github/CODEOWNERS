@@ -1,0 +1,16 @@
+# ============================================================================
+# 檔案：CODEOWNERS
+# 用途：指定每個資料夾由誰審查
+# 說明：GitHub 建立 Pull Request 時，會自動邀請對應的人審查
+# 注意：將 <帳號> 換成 GitHub 帳號並移除行首的 # 後生效；後面的規則優先
+# ============================================================================
+# 其他共用部分
+# *                                                <整合負責人>
+# 後端：上傳
+# /src/Fsp.FileManagement.Api/Areas/Upload/        <人員一>
+# 後端：版本
+# /src/Fsp.FileManagement.Api/Areas/Edit/          <人員二>
+# 後端：查詢與分享
+# /src/Fsp.FileManagement.Api/Areas/Share/         <人員三>
+# 後端：權限
+# /src/Fsp.FileManagement.Api/Areas/Permission/    <人員四>

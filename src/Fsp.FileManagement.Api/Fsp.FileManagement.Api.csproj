@@ -1,0 +1,29 @@
+<!--
+  檔案：Fsp.FileManagement.Api.csproj
+  用途：後端專案的設定：使用的套件，以及需要一起輸出的檔案
+  說明：.NET 版本等共用設定在根目錄的 Directory.Build.props
+  注意：新增套件前先與全組確認；不可加入 Entity Framework 或 Dapper，架構測試會檢查
+-->
+<!-- Sdk.Web 代表這是網站或 Web API 專案 -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- 產生 XML 註解檔，讓 Swagger 顯示中文說明 -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- 不顯示「缺少 XML 註解」的警告 -->
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 輸入檢核 -->
+    <PackageReference Include="FluentValidation" Version="12.*" />
+    <!-- 連接 SQL Server（ADO.NET） -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.*" />
+    <!-- 產生 Swagger 測試網頁；.NET 8 需要這個套件 -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 程式執行時會讀取的 SQL：複製到輸出資料夾，發佈時也會包含 -->
+    <None Update="Areas\**\sql\**\*;Common\sql\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 手動執行的 SQL：供測試檢查使用，但發佈時不包含 -->
+    <None Update="sql\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>

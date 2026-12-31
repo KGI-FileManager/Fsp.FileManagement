@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  檔案：index.html
+  用途：整個網站唯一的 HTML。瀏覽器先載入這個檔案，再由 main.ts 把 Vue 畫面放進來。
+  說明：只有一個空的 div，實際畫面都由 Vue 產生
+  使用：瀏覽器第一個載入的檔案
+  注意：一般不需要修改；網站標題在這裡設定
+-->
+<html lang="zh-Hant">
+  <!-- 網頁的基本資訊 -->
+  <head>
+    <!-- 使用 UTF-8，中文才不會變成亂碼 -->
+    <meta charset="utf-8" />
+    <!-- 讓畫面寬度配合手機與電腦 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 瀏覽器分頁上的名稱 -->
+    <title>檔案管理平台</title>
+  </head>
+  <!-- 畫面內容 -->
+  <body>
+    <!-- Vue 會把畫面放進這個區塊 -->
+    <div id="app"></div>
+    <!-- 前端程式的起點 -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

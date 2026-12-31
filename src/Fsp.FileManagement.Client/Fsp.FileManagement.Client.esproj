@@ -1,0 +1,15 @@
+<!--
+  檔案：Fsp.FileManagement.Client.esproj
+  用途：讓 Visual Studio 能顯示並啟動前端。只用 VS Code 開發時不會用到。
+  說明：讓前端可以加入方案，並與後端一起啟動
+  使用：Visual Studio
+  注意：需要安裝 Visual Studio 的 Node.js 開發工作負載
+-->
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.5984942">
+  <PropertyGroup>
+    <!-- 按 F5 時執行的指令 -->
+    <StartupCommand>npm run dev</StartupCommand>
+    <!-- 建置方案時不執行 npm run build，縮短開發時的等待時間 -->
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+  </PropertyGroup>
+</Project>
